@@ -1,6 +1,32 @@
 # AI Usage｜Chrome Extension 0.3.3
 
-依你設定的時間自動抓 HackMD 公開額度頁，顯示 AI 用量從 0% 到 100%。
+把 AI 用量做成你和 agent 都讀得到的工具：工具列徽章看剩餘 %，muse.ai 面板放筆記與提示詞，支援 WebMCP 的 agent 可以直接呼叫。
+
+```mermaid
+flowchart LR
+    A[AI 用量<br/>每週 % / 重置 / 額外 token] --> B[Agent 每天更新一次<br/>HackMD 公開額度頁]
+    B --> C[AI Usage Extension<br/>依設定時間抓公開頁]
+    C --> D[工具列徽章<br/>剩餘 %]
+    C --> E[Popup<br/>進度條與重置倒數]
+    C --> F[muse.ai 面板<br/>筆記與提示詞]
+    C --> G[WebMCP tools<br/>agent 直接呼叫]
+    C -.-> H[付費功能開發中<br/>雲端紀錄庫 / 團隊帳本 / 警示]
+```
+
+## 免費版（推薦）
+
+- HackMD 免費版 API 額度 **400 次／月**；agent 每天更新額度頁一次，一個月約 30 次，遠低於上限。
+- Extension 抓公開頁，不需要 HackMD token，不消耗 API 額度。
+- 本機功能全開：徽章、popup、重置倒數、字串小本本、筆記／提示詞面板、WebMCP tools、匯出 JSON。
+
+## 付費功能（開發中）
+
+雲端紀錄庫 API（read / write token 跨裝置讀寫）、團隊共用帳本、歷史分析與額度警示。還沒上線，先用免費版。
+
+## 公開討論
+
+歡迎任何人留言：https://hackmd.io/@Trinity-if/SyCsHs_WQx
+也可以在 GitHub 開 issue。
 
 ## 它做什麼
 
