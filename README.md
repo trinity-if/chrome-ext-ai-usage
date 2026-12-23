@@ -1,17 +1,54 @@
-# AI Usage｜Chrome Extension 0.3.3
+# AI Usage｜Chrome Extension 0.3.4
 
 把 AI 用量做成你和 agent 都讀得到的工具：工具列徽章看剩餘 %，muse.ai 面板放筆記與提示詞，支援 WebMCP 的 agent 可以直接呼叫。
 
+## 免費版流程圖
+
+先以 Muse 為例：AI Agent 定期排程發布資訊到 HackMD，Extension 再去 HackMD 抓取。若抓取或解析有問題，Extension 產生修復提示詞，呼叫 AI 判斷格式與內容，調整後重新發布，形成修復迴圈。
+
+```mermaid
+flowchart TD
+    A[AI Agent<br/>以 Muse 為例] -->|定期排程<br/>每天早上 8 點| B[查詢目前用量<br/>每週 % / 重置 / 額外 token]
+    B --> C[發布到 HackMD 公開額度頁<br/>quota-json 區塊]
+    C --> D[AI Usage Extension<br/>依設定時間抓取公開頁]
+    D --> E{解析成功？}
+    E -->|成功| F[徽章 / Popup / 面板<br/>顯示剩餘 % 與倒數]
+    E -->|失敗| G[產生修復提示詞<br/>含錯誤訊息與正確格式]
+    G --> H[呼叫 AI Agent 判斷<br/>格式與內容問題]
+    H -->|調整後重新發布| C
+    F --> I[WebMCP tools<br/>agent 直接呼叫用量與小本本]
+```
+
+## 免費版架構圖
+
 ```mermaid
 flowchart LR
-    A[AI 用量<br/>每週 % / 重置 / 額外 token] --> B[Agent 每天更新一次<br/>HackMD 公開額度頁]
-    B --> C[AI Usage Extension<br/>依設定時間抓公開頁]
-    C --> D[工具列徽章<br/>剩餘 %]
-    C --> E[Popup<br/>進度條與重置倒數]
-    C --> F[muse.ai 面板<br/>筆記與提示詞]
-    C --> G[WebMCP tools<br/>agent 直接呼叫]
-    C -.-> H[付費功能開發中<br/>雲端紀錄庫 / 團隊帳本 / 警示]
+    subgraph Agent[AI Agent 層]
+        A1[Muse 排程任務]
+        A2[修復判斷]
+    end
+    subgraph Publish[發布層]
+        B1[HackMD 公開額度頁<br/>免費 API 400 次/月]
+        B2[HackMD 公開討論頁]
+    end
+    subgraph Ext[Chrome Extension]
+        C1[Background<br/>定時抓取與解析]
+        C2[Popup 與徽章]
+        C3[筆記/提示詞面板]
+        C4[字串小本本與本機 token]
+        C5[WebMCP tools]
+    end
+    A1 -->|API 更新 quota-json<br/>約 30 次/月| B1
+    C1 -->|抓公開頁<br/>不耗 API 額度| B1
+    C1 --> C2
+    C1 --> C3
+    C4 --> C3
+    C1 --> C5
+    C1 -.->|解析失敗時<br/>修復提示詞| A2
+    A2 -.->|修正格式與內容| B1
 ```
+
+公開頁面：https://trinity-if.github.io/chrome-ext-ai-usage/
 
 ## 免費版（推薦）
 

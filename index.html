@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Usage｜Chrome Extension</title>
+<meta name="description" content="把 AI 用量做成你和 agent 都讀得到的 Chrome Extension：徽章、popup、筆記提示詞面板與 WebMCP tools。">
+<style>
+  body { font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif; margin: 0; background: #0b1220; color: #e8eef7; line-height: 1.7; }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2.2rem; margin: 0 0 8px; }
+  h2 { margin-top: 40px; border-bottom: 1px solid #24334d; padding-bottom: 6px; }
+  .sub { color: #9fb3c8; font-size: 1.1rem; }
+  .card { background: #111b2e; border: 1px solid #24334d; border-radius: 12px; padding: 20px; margin: 16px 0; overflow-x: auto; }
+  a { color: #5eead4; }
+  .btn { display: inline-block; background: #0d9488; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; margin-right: 10px; }
+  .btn.alt { background: #1e293b; }
+  .muted { color: #9fb3c8; font-size: .9rem; }
+  code { background: #1e293b; padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Usage</h1>
+  <p class="sub">把 AI 用量做成你和 agent 都讀得到的工具。工具列徽章看剩餘 %，muse.ai 面板放筆記與提示詞，支援 WebMCP 的 agent 可以直接呼叫。</p>
+  <p>
+    <a class="btn" href="https://github.com/trinity-if/chrome-ext-ai-usage">GitHub repo</a>
+    <a class="btn alt" href="https://hackmd.io/@Trinity-if/SyCsHs_WQx">公開討論（歡迎留言）</a>
+  </p>
+
+  <h2>免費版流程圖</h2>
+  <p>先以 Muse 為例：AI Agent 定期排程發布資訊到 HackMD，Extension 再去 HackMD 抓取。若抓取或解析有問題，Extension 產生修復提示詞，呼叫 AI 判斷格式與內容，調整後重新發布。</p>
+  <div class="card"><pre class="mermaid">
+flowchart TD
+    A[AI Agent<br/>以 Muse 為例] -->|定期排程<br/>每天早上 8 點| B[查詢目前用量<br/>每週 % / 重置 / 額外 token]
+    B --> C[發布到 HackMD 公開額度頁<br/>quota-json 區塊]
+    C --> D[AI Usage Extension<br/>依設定時間抓取公開頁]
+    D --> E{解析成功？}
+    E -->|成功| F[徽章 / Popup / 面板<br/>顯示剩餘 % 與倒數]
+    E -->|失敗| G[產生修復提示詞<br/>含錯誤訊息與正確格式]
+    G --> H[呼叫 AI Agent 判斷<br/>格式與內容問題]
+    H -->|調整後重新發布| C
+    F --> I[WebMCP tools<br/>agent 直接呼叫用量與小本本]
+  </pre></div>
+
+  <h2>免費版架構圖</h2>
+  <div class="card"><pre class="mermaid">
+flowchart LR
+    subgraph Agent[AI Agent 層]
+        A1[Muse 排程任務]
+        A2[修復判斷]
+    end
+    subgraph Publish[發布層]
+        B1[HackMD 公開額度頁<br/>免費 API 400 次/月]
+        B2[HackMD 公開討論頁]
+    end
+    subgraph Ext[Chrome Extension]
+        C1[Background<br/>定時抓取與解析]
+        C2[Popup 與徽章]
+        C3[筆記/提示詞面板]
+        C4[字串小本本與本機 token]
+        C5[WebMCP tools]
+    end
+    A1 -->|API 更新 quota-json<br/>約 30 次/月| B1
+    C1 -->|抓公開頁<br/>不耗 API 額度| B1
+    C1 --> C2
+    C1 --> C3
+    C4 --> C3
+    C1 --> C5
+    C1 -.->|解析失敗時<br/>修復提示詞| A2
+    A2 -.->|修正格式與內容| B1
+  </pre></div>
+
+  <h2>免費版（推薦）</h2>
+  <ul>
+    <li>HackMD 免費版 API 額度 <strong>400 次／月</strong>；agent 每天更新額度頁一次，一個月約 30 次，遠低於上限。</li>
+    <li>Extension 抓公開頁，不需要 HackMD token，不消耗 API 額度。</li>
+    <li>本機功能全開：徽章、popup、重置倒數、字串小本本、筆記／提示詞面板、WebMCP tools、匯出 JSON。</li>
+  </ul>
+
+  <h2>付費功能（開發中）</h2>
+  <p>雲端紀錄庫 API（read / write token 跨裝置讀寫）、團隊共用帳本、歷史分析與額度警示。還沒上線，先用免費版，想法到公開討論頁留言。</p>
+
+  <h2>安裝</h2>
+  <ol>
+    <li>到 GitHub repo 下載程式碼。</li>
+    <li>Chrome 開 <code>chrome://extensions</code>，開啟開發人員模式。</li>
+    <li>按「載入未封裝項目」，選 repo 資料夾。</li>
+    <li>在 popup 設定你的 HackMD 公開額度頁網址。</li>
+  </ol>
+
+  <p class="muted">非官方工具，與 Meta、Google 無關，未獲其背書。Muse、Chrome 為其各自所有者的商標，本頁僅以描述用途的方式提及。</p>
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "dark" });
+</script>
+</body>
+</html>

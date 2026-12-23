@@ -126,6 +126,21 @@ $("refreshBtn").addEventListener("click", async () => {
     await load();
   }
 });
+$("repairBtn").addEventListener("click", async () => {
+  const prompt = [
+    "請幫我檢查並修復 HackMD 額度頁，讓 AI Usage Extension 能正確抓取。",
+    "HackMD 公開頁：" + state.hackmdUrl,
+    "Extension 上次抓取錯誤：" + (state.lastFetchError || "（目前沒有錯誤，請檢查格式是否仍正確）"),
+    "請判斷格式與內容問題，調整後重新發布。頁面必須包含 quota-json 區塊，格式如下：",
+    "<!-- quota-json:start -->",
+    "```json",
+    JSON.stringify({schema:"aipm.muse-quota.v1",provider:"Muse",plan:"free",weekly:{used_percent:15,remaining_percent:85,reset_at:"2026-12-24T15:42:00+08:00"},extra_tokens:{used_percent:0,remaining:31000000000},updated_at:new Date().toISOString()}, null, 2),
+    "```",
+    "<!-- quota-json:end -->",
+    "修復後請回報：問題是什麼、改了什麼、新的已用/剩餘百分比與重置時間。"
+  ].join("\n");
+  await copyText(prompt, "修復提示詞已複製，貼給你的 AI Agent");
+});
 $("manualRange").addEventListener("input", (e) => { $("manualValue").textContent = e.target.value + "%"; });
 $("manualSave").addEventListener("click", async () => {
   const used = parseInt($("manualRange").value, 10);
