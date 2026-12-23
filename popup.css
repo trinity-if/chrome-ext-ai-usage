@@ -6,7 +6,7 @@
   --sketch2: 15px 225px 15px 255px / 225px 15px 255px 15px;
 }
 body {
-  width: 380px; margin: 0; padding: 14px;
+  width: 760px; margin: 0; padding: 14px;
   font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", "LXGW WenKai TC", "Noto Sans TC", cursive, sans-serif;
   background: var(--paper); color: var(--ink);
   background-image: radial-gradient(#e7e5da 1px, transparent 1px);
@@ -74,3 +74,13 @@ textarea { font-size: 13px; line-height: 1.55; resize: vertical; }
   border: 2px solid var(--ink); border-radius: var(--sketch);
   padding: 9px 11px; font-size: 13px; text-align: center; box-shadow: 2px 3px 0 var(--ink);
 }
+
+.layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; align-items: start; }
+.col-main, .col-side { min-width: 0; }
+.link-card { border-color: var(--violet); background: #fbf9ff; }
+.link-card select { width: auto; flex: none; }
+.error-box {
+  border: 2px dashed #e8590c; border-radius: var(--sketch2);
+  background: #fff4e6; padding: 10px 12px; margin-top: 10px;
+}
+.error-box p { margin: 6px 0; font-size: 13px; line-height: 1.6; }

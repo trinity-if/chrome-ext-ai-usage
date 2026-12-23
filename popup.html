@@ -14,6 +14,40 @@
     <span id="statusLight" class="light">🟢</span>
   </header>
 
+  <div class="layout">
+  <main class="col-main">
+  <!-- 最重要：抓取連結與抓取動作 -->
+  <section class="card link-card">
+    <h2>🔗 額度頁連結（抓取來源）</h2>
+    <div class="row gap">
+      <input id="hackmdUrl" placeholder="https://hackmd.io/@你的帳號/額度頁">
+      <button id="urlSave">儲存</button>
+    </div>
+    <div class="row gap">
+      <button id="refreshBtn" class="primary">立即抓取</button>
+      <select id="scheduleMode" aria-label="抓取頻率">
+        <option value="15">每 15 分鐘</option>
+        <option value="60">每 1 小時</option>
+        <option value="120">每 2 小時</option>
+        <option value="360">每 6 小時</option>
+        <option value="480">每 8 小時</option>
+        <option value="daily">每天固定時間</option>
+      </select>
+      <span id="dailyRow" hidden><input id="dailyTime" type="time" value="08:00"></span>
+      <button id="scheduleSave">儲存時間</button>
+    </div>
+    <p class="muted small" id="fetchInfo">每 15 分鐘自動抓 HackMD 公開頁</p>
+    <p class="muted small" id="scheduleInfo"></p>
+    <div id="errorBox" class="error-box" hidden>
+      <strong>⚠️ 抓取失敗，建議這樣處理：</strong>
+      <p id="errorAdvice"></p>
+      <div class="row gap">
+        <button id="repairBtn">複製修復提示詞給 AI</button>
+        <button id="setupBtn2">開啟 muse.ai 幫我設定</button>
+      </div>
+    </div>
+  </section>
+
   <section class="card hero">
     <div class="row between">
       <span id="provider">Muse</span>
@@ -31,30 +65,31 @@
       <div><label>額外 token</label><strong id="extraTokens">--</strong></div>
     </div>
     <p id="suggestion" class="suggestion"></p>
-    <p class="muted small" id="fetchInfo">每 15 分鐘自動抓 HackMD 公開頁</p>
+    <p id="detected" class="detected" hidden></p>
     <div class="row gap">
-      <button id="refreshBtn" class="primary">立即抓取</button>
-      <button id="repairBtn">格式有問題？複製修復提示詞給 AI</button>
       <button id="exportBtn">匯出 JSON</button>
     </div>
-    <p id="detected" class="detected" hidden></p>
   </section>
 
   <section class="card">
-    <h2>手動紀錄</h2>
-    <label>已使用 % <span id="manualValue">15%</span></label>
-    <input id="manualRange" type="range" min="0" max="100" value="15">
+    <h2>第一次使用？讓 AI 幫你設定 ✨</h2>
+    <p class="muted small">不用裝 HackMD CLI。點按鈕開啟 muse.ai，提示詞自動填好，送出後 agent 會幫你建立額度頁，你只要把網址貼回上面的連結欄。</p>
     <div class="row gap">
-      <input id="manualReset" type="datetime-local">
-      <button id="manualSave">存一筆</button>
+      <button id="setupBtn" class="primary">開啟 muse.ai 幫我設定</button>
+      <button id="setupCopyBtn">複製設定提示詞</button>
     </div>
   </section>
 
+  <section class="card">
+    <h2>歷史紀錄</h2>
+    <ul id="historyList" class="list"></ul>
+  </section>
+  </main>
+
+  <aside class="col-side">
   <section class="card">
     <h2>Agent 小本本（字串）</h2>
-    <div class="row gap">
-      <input id="stringKey" placeholder="key，例如 today-focus">
-    </div>
+    <div class="row gap"><input id="stringKey" placeholder="key，例如 today-focus"></div>
     <div class="row gap">
       <input id="stringValue" placeholder="字串內容">
       <button id="stringSave">寫入</button>
@@ -63,10 +98,10 @@
   </section>
 
   <section class="card">
-    <h2>筆記／提示詞（給 muse.ai 抓取）</h2>
-    <p class="muted small">這段會出現在 muse.ai 頁面的 AI Usage 面板裡，agent 讀得到，你也能一鍵複製或填入輸入框。可用佔位符：{used_percent}、{remaining_percent}、{reset_at}、{extra_tokens}、{strings}、{hackmd_url}、{today}</p>
+    <h2>筆記／提示詞</h2>
+    <p class="muted small">出現在 muse.ai 面板，agent 讀得到。佔位符：{used_percent}、{remaining_percent}、{reset_at}、{extra_tokens}、{strings}、{hackmd_url}、{today}</p>
     <textarea id="promptTemplate" rows="9"></textarea>
-    <label class="check"><input id="showPanel" type="checkbox" checked> 在 muse.ai 顯示 AI Usage 面板</label>
+    <label class="check"><input id="showPanel" type="checkbox" checked> 在 muse.ai 顯示面板</label>
     <div class="row gap">
       <button id="promptSave" class="primary">儲存筆記</button>
       <button id="promptCopyFilled">複製填好的提示詞</button>
@@ -75,7 +110,6 @@
 
   <section class="card">
     <h2>Read / Write Token</h2>
-    <p class="muted small">本機版先產生 token 讓流程跑起來；雲端版會改成雜湊儲存、可撤銷。</p>
     <label>Read token</label>
     <div class="row gap"><input id="readToken" readonly><button data-copy="readToken">複製</button></div>
     <label>Write token</label>
@@ -87,43 +121,16 @@
   </section>
 
   <section class="card">
-    <h2>抓取時間設定</h2>
-    <label>多久抓一次 HackMD 公開頁</label>
-    <select id="scheduleMode">
-      <option value="15">每 15 分鐘</option>
-      <option value="60">每 1 小時</option>
-      <option value="120">每 2 小時</option>
-      <option value="360">每 6 小時</option>
-      <option value="480">每 8 小時</option>
-      <option value="daily">每天固定時間</option>
-    </select>
-    <div id="dailyRow" class="row gap" hidden>
-      <input id="dailyTime" type="time" value="08:00">
-    </div>
+    <h2>手動紀錄</h2>
+    <label>已使用 % <span id="manualValue">15%</span></label>
+    <input id="manualRange" type="range" min="0" max="100" value="15">
     <div class="row gap">
-      <button id="scheduleSave" class="primary">儲存抓取時間</button>
-    </div>
-    <p class="muted small" id="scheduleInfo"></p>
-  </section>
-
-  <section class="card">
-    <h2>第一次使用？讓 AI 幫你設定 ✨</h2>
-    <p class="muted small">不用裝 HackMD CLI。點下面的按鈕開啟 muse.ai，提示詞會自動填好，送出後你的 AI agent 會幫你建立額度頁，你只要把網址貼回來。</p>
-    <div class="row gap">
-      <button id="setupBtn" class="primary">開啟 muse.ai 幫我設定</button>
-      <button id="setupCopyBtn">複製設定提示詞</button>
+      <input id="manualReset" type="datetime-local">
+      <button id="manualSave">存一筆</button>
     </div>
   </section>
-
-  <section class="card">
-    <h2>設定與歷史</h2>
-    <label>HackMD 公開頁</label>
-    <div class="row gap">
-      <input id="hackmdUrl">
-      <button id="urlSave">儲存</button>
-    </div>
-    <ul id="historyList" class="list"></ul>
-  </section>
+  </aside>
+  </div>
 
   <p id="toast" class="toast" hidden></p>
   <script src="prompt.js"></script>

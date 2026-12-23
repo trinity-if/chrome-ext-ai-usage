@@ -40,6 +40,21 @@ function statusFor(remaining) {
   if (remaining >= 20) return "🟡";
   return "🔴";
 }
+
+function errorAdvice(err) {
+  const url = state.hackmdUrl || "";
+  if (!url || url.includes("your-account") || url.includes("your-quota-note"))
+    return "你還沒填自己的額度頁連結。點下方「開啟 muse.ai 幫我設定」，讓 agent 幫你建立 HackMD 額度頁，再把網址貼回上面的連結欄儲存。";
+  const e = String(err || "").toLowerCase();
+  if (e.includes("404") || e.includes("not found"))
+    return "連結找不到頁面。請確認網址正確、頁面還在，且閱讀權限是「任何人有連結可讀」。改好後按「立即抓取」再試。";
+  if (e.includes("quota") || e.includes("json") || e.includes("parse") || e.includes("format"))
+    return "頁面抓到了，但 quota-json 格式不對。點「複製修復提示詞給 AI」，貼給你的 agent，它會判斷格式問題並重新發布。";
+  if (e.includes("fetch") || e.includes("network") || e.includes("failed"))
+    return "網路連不上 HackMD。先確認網路正常、HackMD 打得開，再按「立即抓取」。若一直失敗，點「複製修復提示詞給 AI」讓 agent 檢查。";
+  return "先確認連結正確且頁面公開可讀，再按「立即抓取」。還是不行就點「複製修復提示詞給 AI」，讓 agent 判斷問題並修好。";
+}
+
 function render() {
   const u = state.usage;
   const used = u ? u.used_percent : null;
@@ -65,6 +80,9 @@ function render() {
   $("dailyTime").value = sched.dailyTime || "08:00";
   $("dailyRow").hidden = $("scheduleMode").value !== "daily";
   $("scheduleInfo").textContent = "目前設定：" + schedLabel + "抓一次";
+  const showError = !!state.lastFetchError || !state.hackmdUrl || state.hackmdUrl.includes("your-account");
+  $("errorBox").hidden = !showError;
+  if (showError) $("errorAdvice").textContent = errorAdvice(state.lastFetchError);
   $("hackmdUrl").value = state.hackmdUrl || DEFAULT_HACKMD_URL;
   if (state.detectedUsage) {
     $("detected").hidden = false;
@@ -128,6 +146,9 @@ const SETUP_PROMPT = [
   "HackMD 免費 API 每月 400 次，每天更新約 30 次就夠了。"
 ].join("\n");
 $("setupBtn").addEventListener("click", () => {
+  chrome.tabs.create({ url: "https://muse.ai/?prompt=" + encodeURIComponent(SETUP_PROMPT) });
+});
+$("setupBtn2").addEventListener("click", () => {
   chrome.tabs.create({ url: "https://muse.ai/?prompt=" + encodeURIComponent(SETUP_PROMPT) });
 });
 $("setupCopyBtn").addEventListener("click", () => copyText(SETUP_PROMPT, "設定提示詞已複製"));
