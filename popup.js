@@ -112,6 +112,26 @@ async function copyText(text, message) {
   toast(message || "已複製");
 }
 
+
+const SETUP_PROMPT = [
+  "請幫我設定 AI Usage Chrome Extension 的額度頁，我沒有 HackMD CLI，請你全程代勞：",
+  "1. 查詢我目前的 Muse 用量額度（已用 %、剩餘 %、重置時間、額外 token）。",
+  "2. 在我的 HackMD 建立一頁「Muse 用量額度」，閱讀權限設為任何人有連結可讀（guest），只有我可編輯。",
+  "3. 頁面裡放一個 quota-json 區塊，格式如下，數字填我目前的真實額度：",
+  "<!-- quota-json:start -->",
+  "```json",
+  "{\"schema\":\"aipm.muse-quota.v1\",\"provider\":\"Muse\",\"plan\":\"free\",\"weekly\":{\"used_percent\":15,\"remaining_percent\":85,\"reset_at\":\"2026-12-24T15:42:00+08:00\"},\"extra_tokens\":{\"used_percent\":0,\"remaining\":31000000000},\"updated_at\":\"2026-12-23T09:00:00+08:00\"}",
+  "```",
+  "<!-- quota-json:end -->",
+  "4. 排程每天早上 08:00（我的時區）自動查詢額度並更新同一頁的 quota-json。",
+  "5. 完成後把 HackMD 頁面網址給我，我要貼回 AI Usage Extension 的「HackMD 公開頁」欄位。",
+  "HackMD 免費 API 每月 400 次，每天更新約 30 次就夠了。"
+].join("\n");
+$("setupBtn").addEventListener("click", () => {
+  chrome.tabs.create({ url: "https://muse.ai/?prompt=" + encodeURIComponent(SETUP_PROMPT) });
+});
+$("setupCopyBtn").addEventListener("click", () => copyText(SETUP_PROMPT, "設定提示詞已複製"));
+
 $("refreshBtn").addEventListener("click", async () => {
   $("refreshBtn").textContent = "抓取中…";
   try {
