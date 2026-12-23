@@ -114,3 +114,7 @@ Popup 最下方可以改 HackMD 公開頁網址。頁面裡要有 `quota-json` �
 ## 社群
 
 Discord AIPM.tw：https://discord.gg/HMNWvk3UG（許願功能、討論定價、分享 agent 用法）
+
+## 手動安裝更新（覆蓋更新）
+
+固定用同一個資料夾：把新版 zip 解壓覆蓋到原本載入的資料夾，再到 chrome://extensions 按重新整理。不要解壓到新資料夾重新載入，那會變成新的 Extension、設定不會跟著走。Chrome Web Store 版會自動更新。
