@@ -115,7 +115,8 @@ async function refreshUsage(reason) {
       lastFetchAt: now,
       lastFetchError: null
     });
-    await chrome.action.setBadgeText({ text: String(record.remaining_percent) + "%" });
+    await chrome.action.setBadgeText({ text: String(record.used_percent) + "%" });
+    await chrome.action.setTitle({ title: "AI Usage｜已用 " + record.used_percent + "%・剩 " + record.remaining_percent + "%" });
     const color = record.remaining_percent > 50 ? "#1a9e6b" : record.remaining_percent >= 20 ? "#d99a16" : "#d64545";
     await chrome.action.setBadgeBackgroundColor({ color });
     return { ok: true, record };

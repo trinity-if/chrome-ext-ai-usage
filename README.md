@@ -69,7 +69,7 @@ flowchart LR
 
 - 背景依設定抓 HackMD 公開頁（每 15 分鐘、1 小時、2 小時、6 小時、8 小時，或每天固定時間，預設每 15 分鐘） `https://hackmd.io/@your-account/your-quota-note`，解析頁面裡的 `quota-json`。
 - Popup 顯示已使用 %、0% → 100% 進度條、剩餘 %、重置倒數、額外 token、狀態燈與建議。
-- 工具列圖示徽章顯示剩餘 %，例如 `85%`。
+- 工具列圖示徽章顯示已用 %（用量），例如 `85%`。
 - 手動紀錄：拉滑桿存一筆用量。
 - Agent 小本本：用 key 寫入字串紀錄。
 - 筆記／提示詞面板：在 muse.ai / claude.ai 頁面右下角顯示用量與填好的提示詞，agent 讀得到；可一鍵複製或填入輸入框，範本可在 popup 編輯，支援 {used_percent}、{remaining_percent}、{reset_at}、{strings} 等佔位符。頁面同時注入 application/json 資料（#aipm-usage-data），網頁也可用 read token 透過 externally_connectable 抓取。若瀏覽器支援 WebMCP（document.modelContext，Chrome origin trial 或 testing flag），還會註冊 get_ai_usage、get_agent_prompt、write_agent_string 三個 tools 給 agent 直接呼叫；不支援時自動退回面板與 JSON。
