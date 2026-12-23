@@ -56,9 +56,9 @@ flowchart LR
 - Extension 抓公開頁，不需要 HackMD token，不消耗 API 額度。
 - 本機功能全開：徽章、popup、重置倒數、字串小本本、筆記／提示詞面板、WebMCP tools、匯出 JSON。
 
-## 付費功能（開發中）
+## 付費功能（等待許願中）
 
-雲端紀錄庫 API（read / write token 跨裝置讀寫）、團隊共用帳本、歷史分析與額度警示。還沒上線，先用免費版。
+雲端紀錄庫 API（read / write token 跨裝置讀寫）、團隊共用帳本、歷史分析與額度警示。等待許願中：想要什麼功能就留言許願。先用免費版。
 
 ## 公開討論
 
