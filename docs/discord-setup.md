@@ -19,6 +19,10 @@
 - #showcase｜成果分享：你的 agent 怎麼用小本本
 - #general｜閒聊
 
+### 🧰 工具（aipm.tw 工具群，AI Usage 是第一個）
+- #ai-usage｜AI Usage 討論與許願
+- #tools-roadmap｜工具路線圖：下一個工具做什麼
+
 ### 🛠 支援
 - #help｜使用問題
 - #bug-report｜錯誤回報：附版本、瀏覽器、截圖
