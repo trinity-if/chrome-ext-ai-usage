@@ -94,8 +94,8 @@
     panel.style.cssText = [
       "position:fixed", "right:16px", "bottom:16px", "z-index:2147483000",
       "width:340px", "max-height:70vh", "overflow:auto",
-      "background:#0e1b2c", "color:#f4f7fb", "border:1px solid #27415f",
-      "border-radius:14px", "padding:14px", "font:13px/1.55 -apple-system,'Noto Sans TC',sans-serif",
+      "background:#fffdf5", "color:#1e1e1e", "border:2px solid #1e1e1e", "box-shadow:3px 4px 0 rgba(30,30,30,.2)",
+      "border-radius:255px 15px 225px 15px/15px 225px 15px 255px", "padding:14px", "font:13px/1.55 'Segoe Print','Comic Sans MS','Noto Sans TC',cursive,sans-serif",
       "box-shadow:0 12px 36px rgba(0,0,0,.35)"
     ].join(";");
     const remaining = usage.remaining_percent != null ? usage.remaining_percent + "%" : "--%";
@@ -107,13 +107,13 @@
     const pre = document.createElement("pre");
     pre.id = "aipm-prompt";
     pre.textContent = filled;
-    pre.style.cssText = "white-space:pre-wrap;word-break:break-word;background:#0a1626;border:1px solid #27415f;border-radius:10px;padding:10px;margin:0 0 10px;font:12px/1.6 inherit";
+    pre.style.cssText = "white-space:pre-wrap;word-break:break-word;background:#f3f0ff;border:2px dashed #6965db;border-radius:15px 225px 15px 255px/225px 15px 255px 15px;padding:10px;margin:0 0 10px;font:12px/1.6 inherit";
     const row = document.createElement("div");
     row.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
     function makeButton(label, onClick, primary) {
       const b = document.createElement("button");
       b.textContent = label;
-      b.style.cssText = "border:1px solid #35597f;border-radius:9px;padding:7px 10px;cursor:pointer;color:#f4f7fb;background:" + (primary ? "#0f766e" : "#1d3552");
+      b.style.cssText = "border:2px solid #1e1e1e;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:7px 10px;cursor:pointer;box-shadow:2px 3px 0 #1e1e1e;color:" + (primary ? "#fff" : "#1e1e1e") + ";background:" + (primary ? "#6965db" : "#ffffff");
       b.addEventListener("click", onClick);
       return b;
     }
@@ -161,7 +161,7 @@
         if (!footer) {
           footer = document.createElement("div");
           footer.setAttribute("data-aipm-webmcp-status", "");
-          footer.style.cssText = "margin-top:8px;color:#9fb3c8;font-size:11px";
+          footer.style.cssText = "margin-top:8px;color:#5c5c5c;font-size:11px";
           panel.appendChild(footer);
         }
         footer.textContent = event.data.status === "available"
