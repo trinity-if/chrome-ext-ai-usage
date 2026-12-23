@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <title>AIPM Usage</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AIPM Usage</h1>
+      <p>AI 是工具，PM 是方法，TW 是溫度</p>
+    </div>
+    <span id="statusLight" class="light">🟢</span>
+  </header>
+
+  <section class="card hero">
+    <div class="row between">
+      <span id="provider">Muse</span>
+      <span id="plan" class="muted">free</span>
+    </div>
+    <div class="big"><span id="usedPercent">--</span><small>% 已使用</small></div>
+    <div class="bar" aria-label="用量進度 0% 到 100%">
+      <div id="barFill"></div>
+    </div>
+    <div class="row between ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+    <div class="grid2">
+      <div><label>剩餘</label><strong id="remainingPercent">--%</strong></div>
+      <div><label>重置倒數</label><strong id="countdown">--</strong></div>
+      <div><label>重置時間</label><strong id="resetAt">--</strong></div>
+      <div><label>額外 token</label><strong id="extraTokens">--</strong></div>
+    </div>
+    <p id="suggestion" class="suggestion"></p>
+    <p class="muted small" id="fetchInfo">每 15 分鐘自動抓 HackMD 公開頁</p>
+    <div class="row gap">
+      <button id="refreshBtn" class="primary">立即抓取</button>
+      <button id="exportBtn">匯出 JSON</button>
+    </div>
+    <p id="detected" class="detected" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>手動紀錄</h2>
+    <label>已使用 % <span id="manualValue">15%</span></label>
+    <input id="manualRange" type="range" min="0" max="100" value="15">
+    <div class="row gap">
+      <input id="manualReset" type="datetime-local">
+      <button id="manualSave">存一筆</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Agent 小本本（字串）</h2>
+    <div class="row gap">
+      <input id="stringKey" placeholder="key，例如 today-focus">
+    </div>
+    <div class="row gap">
+      <input id="stringValue" placeholder="字串內容">
+      <button id="stringSave">寫入</button>
+    </div>
+    <ul id="stringList" class="list"></ul>
+  </section>
+
+  <section class="card">
+    <h2>筆記／提示詞（給 muse.ai 抓取）</h2>
+    <p class="muted small">這段會出現在 muse.ai 頁面的 AIPM 面板裡，agent 讀得到，你也能一鍵複製或填入輸入框。可用佔位符：{used_percent}、{remaining_percent}、{reset_at}、{extra_tokens}、{strings}、{hackmd_url}、{today}</p>
+    <textarea id="promptTemplate" rows="9"></textarea>
+    <label class="check"><input id="showPanel" type="checkbox" checked> 在 muse.ai 顯示 AIPM 面板</label>
+    <div class="row gap">
+      <button id="promptSave" class="primary">儲存筆記</button>
+      <button id="promptCopyFilled">複製填好的提示詞</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Read / Write Token</h2>
+    <p class="muted small">本機版先產生 token 讓流程跑起來；雲端版會改成雜湊儲存、可撤銷。</p>
+    <label>Read token</label>
+    <div class="row gap"><input id="readToken" readonly><button data-copy="readToken">複製</button></div>
+    <label>Write token</label>
+    <div class="row gap"><input id="writeToken" readonly><button data-copy="writeToken">複製</button></div>
+    <div class="row gap">
+      <button id="tokenBtn">重新產生</button>
+      <button id="promptBtn" class="primary">複製給 Agent 的提示詞</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>抓取時間設定</h2>
+    <label>多久抓一次 HackMD 公開頁</label>
+    <select id="scheduleMode">
+      <option value="15">每 15 分鐘</option>
+      <option value="60">每 1 小時</option>
+      <option value="120">每 2 小時</option>
+      <option value="360">每 6 小時</option>
+      <option value="480">每 8 小時</option>
+      <option value="daily">每天固定時間</option>
+    </select>
+    <div id="dailyRow" class="row gap" hidden>
+      <input id="dailyTime" type="time" value="08:00">
+    </div>
+    <div class="row gap">
+      <button id="scheduleSave" class="primary">儲存抓取時間</button>
+    </div>
+    <p class="muted small" id="scheduleInfo"></p>
+  </section>
+
+  <section class="card">
+    <h2>設定與歷史</h2>
+    <label>HackMD 公開頁</label>
+    <div class="row gap">
+      <input id="hackmdUrl">
+      <button id="urlSave">儲存</button>
+    </div>
+    <ul id="historyList" class="list"></ul>
+  </section>
+
+  <p id="toast" class="toast" hidden></p>
+  <script src="prompt.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
