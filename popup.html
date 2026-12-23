@@ -2,13 +2,13 @@
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
-  <title>AIPM Usage</title>
+  <title>AI Usage</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
   <header>
     <div>
-      <h1>AIPM Usage</h1>
+      <h1>AI Usage</h1>
       <p>AI 是工具，PM 是方法，TW 是溫度</p>
     </div>
     <span id="statusLight" class="light">🟢</span>
@@ -63,9 +63,9 @@
 
   <section class="card">
     <h2>筆記／提示詞（給 muse.ai 抓取）</h2>
-    <p class="muted small">這段會出現在 muse.ai 頁面的 AIPM 面板裡，agent 讀得到，你也能一鍵複製或填入輸入框。可用佔位符：{used_percent}、{remaining_percent}、{reset_at}、{extra_tokens}、{strings}、{hackmd_url}、{today}</p>
+    <p class="muted small">這段會出現在 muse.ai 頁面的 AI Usage 面板裡，agent 讀得到，你也能一鍵複製或填入輸入框。可用佔位符：{used_percent}、{remaining_percent}、{reset_at}、{extra_tokens}、{strings}、{hackmd_url}、{today}</p>
     <textarea id="promptTemplate" rows="9"></textarea>
-    <label class="check"><input id="showPanel" type="checkbox" checked> 在 muse.ai 顯示 AIPM 面板</label>
+    <label class="check"><input id="showPanel" type="checkbox" checked> 在 muse.ai 顯示 AI Usage 面板</label>
     <div class="row gap">
       <button id="promptSave" class="primary">儲存筆記</button>
       <button id="promptCopyFilled">複製填好的提示詞</button>

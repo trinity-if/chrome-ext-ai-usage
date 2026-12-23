@@ -1,4 +1,4 @@
-// AIPM Usage content script.
+// AI Usage content script.
 // 1) On AI pages, notice explicit usage percentages already visible (never conversation content).
 // 2) On muse.ai / claude.ai, inject a readable panel with usage + the user's note/prompt,
 //    so the web agent (or the user) can fetch it, copy it, or fill it into the chat input.
@@ -90,7 +90,7 @@
 
     const panel = existing || document.createElement("div");
     panel.id = PANEL_ID;
-    panel.setAttribute("aria-label", "AIPM Usage 用量與提示詞");
+    panel.setAttribute("aria-label", "AI Usage 用量與提示詞");
     panel.style.cssText = [
       "position:fixed", "right:16px", "bottom:16px", "z-index:2147483000",
       "width:340px", "max-height:70vh", "overflow:auto",
@@ -102,7 +102,7 @@
     const used = usage.used_percent != null ? usage.used_percent + "%" : "--%";
     panel.innerHTML = "";
     const title = document.createElement("div");
-    title.textContent = "AIPM Usage｜已用 " + used + "，剩餘 " + remaining;
+    title.textContent = "AI Usage｜已用 " + used + "，剩餘 " + remaining;
     title.style.cssText = "font-weight:800;font-size:14px;margin-bottom:8px";
     const pre = document.createElement("pre");
     pre.id = "aipm-prompt";

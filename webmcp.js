@@ -1,4 +1,4 @@
-// AIPM Usage WebMCP tools (runs in the page main world).
+// AI Usage WebMCP tools (runs in the page main world).
 // Registers tools when document.modelContext is available (Chrome origin trial / testing flag).
 // Falls back silently: the visible panel and JSON tag still work without WebMCP.
 (function () {
@@ -37,7 +37,7 @@
     },
     {
       name: "write_agent_string",
-      description: "Write one string record (key and value) into the user's AIPM agent notebook stored by the extension.",
+      description: "Write one string record (key and value) into the user's AI Usage agent notebook stored by the extension.",
       inputSchema: {
         type: "object",
         properties: {

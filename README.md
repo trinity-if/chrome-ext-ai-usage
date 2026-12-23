@@ -1,4 +1,4 @@
-# AIPM Usage｜Chrome Extension 0.3.1
+# AI Usage｜Chrome Extension 0.3.3
 
 依你設定的時間自動抓 HackMD 公開額度頁，顯示 AI 用量從 0% 到 100%。
 
@@ -16,11 +16,11 @@
 
 ## 安裝（開發者模式）
 
-1. 解壓縮 zip，得到 `aipm-usage` 資料夾。
+1. 解壓縮 zip，得到 `chrome-ext-ai-usage` 資料夾。
 2. Chrome 開 `chrome://extensions`。
 3. 右上角開啟「開發人員模式」。
-4. 按「載入未封裝項目」，選 `aipm-usage` 資料夾。
-5. 把 AIPM Usage 釘在工具列，點開看用量。安裝後會立刻抓一次，之後依「抓取時間設定」自動抓。
+4. 按「載入未封裝項目」，選 `chrome-ext-ai-usage` 資料夾。
+5. 把 AI Usage 釘在工具列，點開看用量。安裝後會立刻抓一次，之後依「抓取時間設定」自動抓。
 
 ## 設定
 
@@ -45,3 +45,5 @@ Popup 最下方可以改 HackMD 公開頁網址。頁面裡要有 `quota-json` �
 - 預設 HackMD 網址是範例佔位符，請在 popup 改成你自己的公開額度頁；不要把私人筆記網址或 token 提交到公開 repo。
 - popup 的「複製 agent 提示詞」會包含你的 read / write token，只貼給你信任的 agent，不要公開分享。
 - Extension 只抓你設定的公開頁，不讀取對話內容；用量、歷史與字串紀錄都只存在本機。
+
+> 非官方工具，與 Meta、Google 無關，未獲其背書。Muse、Chrome 為其各自所有者的商標，本專案僅以描述用途的方式提及。

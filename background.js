@@ -1,4 +1,4 @@
-// AIPM Usage background service worker
+// AI Usage background service worker
 // Fetch schedule is configurable: every 15 min / 1h / 2h / 6h / 8h, or daily at a fixed time.
 // Each run fetches the public HackMD quota page, parses quota-json, and stores usage.
 const DEFAULT_HACKMD_URL = "https://hackmd.io/@your-account/your-quota-note";

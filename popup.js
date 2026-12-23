@@ -183,7 +183,7 @@ $("exportBtn").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "aipm-usage.json";
+  a.download = "chrome-ext-ai-usage.json";
   a.click();
   URL.revokeObjectURL(a.href);
 });
