@@ -1,11 +1,11 @@
-# Discord Server 設定包｜AI Usage Lab
+# Discord Server 設定包｜AIPM.tw Lab
 
 ## Server 名稱
-**AI Usage Lab**
-- 副標：AI 用量、Agent 小本本與許願池｜Usage, agent notebook & wishlist
-- 簡介：AI Usage 的會員社群。許願功能、討論定價、分享 agent 用法。付費從體驗價 US$1 起，金額跟會員一起討論。
+**AIPM.tw Lab**
+- 副標：AI × PM × TW｜AI 是工具，PM 是方法，TW 是溫度
+- 簡介：aipm.tw 的會員社群。AI Usage 許願功能、討論定價、分享 agent 用法與 AI PM 實作。付費從體驗價 US$1 起，金額跟會員一起討論。
 
-備選名稱：AI Usage Club、AI Usage 許願池、AIPM Lab（若想用品牌名）。
+備選名稱：AI × PM × TW Lab、AIPM Lab、AI Usage Lab（產品名）。
 
 ## 頻道架構
 ### 📌 開始
@@ -35,8 +35,8 @@
 - Wisher（許願者）
 
 ## 歡迎文案（貼到 #welcome）
-歡迎來到 AI Usage Lab 👋
-這裡是 AI Usage 的會員社群：看 AI 用量、讓 agent 讀寫小本本、許願想要的功能。
+歡迎來到 AIPM.tw Lab 👋
+這裡是 aipm.tw 的會員社群：AI 是工具，PM 是方法，TW 是溫度。看 AI 用量、讓 agent 讀寫小本本、許願想要的功能。
 付費功能等待許願中，從體驗價 US$1 起，基本費用配基本用量，也會有儲值功能；金額會先跟會員討論再定。
 先到 #wishlist 許下你的第一個願望，或到 #showcase 分享你的 agent 用法。
 
@@ -48,7 +48,7 @@
 5. 錯誤回報請附 Extension 版本與截圖。
 
 ## 開設步驟
-1. Discord 左側 + → 建立伺服器 → 名稱填 AI Usage Lab。
+1. Discord 左側 + → 建立伺服器 → 名稱填 AIPM.tw Lab。
 2. 依上面架構建分類與頻道，貼上歡迎文案與規則。
 3. 伺服器設定 → 邀請 → 建立永久邀請連結。
 4. 把邀請連結給 AIPM，補進 README、GitHub Pages 與 HackMD 公開討論頁。
