@@ -47,7 +47,7 @@
     "storage",
     "alarms"
   ],
-  "version": "0.3.8",
+  "version": "0.3.9",
   "externally_connectable": {
     "matches": [
       "https://muse.ai/*",
