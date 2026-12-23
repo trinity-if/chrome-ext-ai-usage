@@ -1,8 +1,9 @@
-# Discord Server 設定包｜AIPM.tw Lab
+# Discord Server 設定包｜AIPM.tw
 
 ## Server 名稱
-**AIPM.tw Lab**
-- 副標：AI × PM × TW｜AI 是工具，PM 是方法，TW 是溫度
+**AIPM.tw**
+- 主題（zh-TW）：AI × PM × TW｜AI 是工具，PM 是方法，TW 是溫度。aipm.tw 工具群會員社群：許願功能、討論定價、分享 agent 用法。AI Usage 是第一個工具。
+- 語言：先用繁體中文（zh-TW），全球會員多了再加英文頻道。
 - 簡介：aipm.tw 的會員社群。AI Usage 許願功能、討論定價、分享 agent 用法與 AI PM 實作。付費從體驗價 US$1 起，金額跟會員一起討論。
 
 備選名稱：AI × PM × TW Lab、AIPM Lab、AI Usage Lab（產品名）。
@@ -39,7 +40,7 @@
 - Wisher（許願者）
 
 ## 歡迎文案（貼到 #welcome）
-歡迎來到 AIPM.tw Lab 👋
+歡迎來到 AIPM.tw 👋
 這裡是 aipm.tw 的會員社群：AI 是工具，PM 是方法，TW 是溫度。看 AI 用量、讓 agent 讀寫小本本、許願想要的功能。
 付費功能等待許願中，從體驗價 US$1 起，基本費用配基本用量，也會有儲值功能；金額會先跟會員討論再定。
 先到 #wishlist 許下你的第一個願望，或到 #showcase 分享你的 agent 用法。
@@ -52,7 +53,7 @@
 5. 錯誤回報請附 Extension 版本與截圖。
 
 ## 開設步驟
-1. Discord 左側 + → 建立伺服器 → 名稱填 AIPM.tw Lab。
+1. Discord 左側 + → 建立伺服器 → 名稱填 AIPM.tw。
 2. 依上面架構建分類與頻道，貼上歡迎文案與規則。
 3. 伺服器設定 → 邀請 → 建立永久邀請連結。
 4. 把邀請連結給 AIPM，補進 README、GitHub Pages 與 HackMD 公開討論頁。
