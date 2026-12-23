@@ -110,3 +110,7 @@ Popup 最下方可以改 HackMD 公開頁網址。頁面裡要有 `quota-json` �
 - Extension 只抓你設定的公開頁，不讀取對話內容；用量、歷史與字串紀錄都只存在本機。
 
 > 非官方工具，與 Meta、Google 無關，未獲其背書。Muse、Chrome 為其各自所有者的商標，本專案僅以描述用途的方式提及。
+
+## 社群
+
+Discord AIPM.tw：https://discord.gg/HMNWvk3UG（許願功能、討論定價、分享 agent 用法）
