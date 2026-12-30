@@ -4,24 +4,29 @@
 <style>body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;max-width:760px;margin:0 auto;padding:40px 20px;line-height:1.8;color:#17202b}h1{font-size:1.8rem}</style></head>
 <body>
 <h1>AI Usage 隱私權政策</h1>
-<p>更新日期：2026-12-23</p>
-<p>AI Usage 只做一件事：顯示與紀錄 AI 服務用量，並提供 agent 可讀寫的筆記與提示詞面板。</p>
-<h2>我們收集什麼</h2>
+<p>更新日期：2026-12-30（適用版本 0.4.8）</p>
+<p>AI Usage 只做一件事：顯示與紀錄 AI 服務用量，並提供 agent 可讀寫的筆記與提示詞面板。雲端同步與公開頁發布都是選用功能，預設不連接、不發布。</p>
+<h2>本機資料</h2>
 <ul>
-<li>你指定的 HackMD 公開額度頁中的用量數字（已使用 %、剩餘 %、重置時間、額外 token）。</li>
-<li>你手動輸入的用量紀錄、字串紀錄與筆記／提示詞範本。</li>
-<li>你在本機產生的 read / write token。</li>
+<li>你指定的 HackMD 公開額度頁中的用量數字（已使用 %、剩餘 %、重置時間、額外 token），依你設定的間隔抓取。</li>
+<li>你手動輸入的用量紀錄、字串紀錄（小本本）與筆記／提示詞範本。</li>
+<li>在 muse.ai、claude.ai、chatgpt.com、gemini.google.com 頁面上，擴充功能會掃描頁面文字尋找「已使用 X%」類的用量百分比，只在本機保存服務名稱、百分比與偵測時間，不保存對話內容，也不上傳頁面文字。</li>
+<li>以上資料預設只存在你的瀏覽器本機（chrome.storage.local）。</li>
 </ul>
-<h2>資料存在哪裡</h2>
-<p>全部存在你的瀏覽器本機（chrome.storage.local），不傳送到開發者伺服器。</p>
+<h2>選用雲端功能（你主動連接後才啟用）</h2>
+<ul>
+<li>以 Google 帳號登入後，我們取得你的 email 與 aipm.tw 發行的 aipm_id，用來辨識你的帳號；裝置 read/write token 保存在本機。</li>
+<li>你按下同步後，小本本字串與用量紀錄會傳送並保存在 api.aipm.tw，讓你的 agent 與其他裝置能讀寫。</li>
+<li>你按下發布、或開啟自動發布後，用量數字會發布到 muse.aipm.tw 的公開頁，任何人有連結都能看見；自動發布預設關閉。</li>
+</ul>
 <h2>我們不做什麼</h2>
 <ul>
-<li>不紀錄對話內容，不讀取私人訊息。</li>
-<li>不收集個人識別資料，不販售資料，不用於廣告或信用評估。</li>
+<li>不販售資料，不用於廣告、信用評估或與上述功能無關的用途。</li>
+<li>不收集與功能無關的個人資料；未連接雲端時，不傳送任何資料到開發者伺服器。</li>
 </ul>
-<h2>對外請求</h2>
-<p>只抓取你指定的 HackMD 公開頁，用來更新用量數字。在 muse.ai / claude.ai 頁面上顯示面板並注入用量 JSON；支援 WebMCP 時註冊 get_ai_usage、get_agent_prompt、write_agent_string 三個 tools。</p>
+<h2>刪除資料</h2>
+<p>移除擴充功能即刪除本機資料。已同步到雲端的資料，可來信要求刪除。</p>
 <h2>聯絡方式</h2>
 <p>trinity@aipm.tw</p>
-<p>非官方工具，與 Meta、Google 無關，未獲其背書。</p>
+<p>非官方工具，與 Meta、Google、Anthropic、OpenAI 無關，未獲其背書。</p>
 </body></html>
