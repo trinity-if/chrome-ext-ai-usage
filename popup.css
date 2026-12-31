@@ -84,3 +84,6 @@ textarea { font-size: 13px; line-height: 1.55; resize: vertical; }
   background: #3d2b1a; padding: 10px 12px; margin-top: 10px;
 }
 .error-box p { margin: 6px 0; font-size: 13px; line-height: 1.6; }
+.public-page-section { margin-top: 14px; padding-top: 12px; border-top: 2px dashed #45455e; }
+#publicPageResult, #publicUsageResult { overflow-wrap: anywhere; line-height: 1.6; }
+

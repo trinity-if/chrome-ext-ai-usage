@@ -16,16 +16,23 @@
 
   <div class="layout">
   <main class="col-main">
-  <!-- 最重要：抓取連結與抓取動作 -->
+  <!-- 最重要：連接雲端（api.aipm.tw）與用量更新 -->
   <section class="card link-card">
-    <h2>🔗 額度頁連結（抓取來源）</h2>
-    <div class="row gap">
-      <input id="hackmdUrl" placeholder="https://hackmd.io/@你的帳號/額度頁">
-      <button id="urlSave">儲存</button>
+    <h2>☁️ 雲端用量（api.aipm.tw）</h2>
+    <p class="muted small" id="cloudGuideInfo">尚未連接。用 Google 登入連接後，用量會自動從 api.aipm.tw 同步，不用填任何網址；未連接時手動紀錄與小本本照常可用。</p>
+    <div id="cloudGuideLogin">
+      <div class="row gap">
+        <button id="guideGoogleLogin" class="primary">Google 登入連接</button>
+        <button id="guideCloudConnect">快速連接（免登入）</button>
+      </div>
+      <div class="row gap">
+        <input id="guideLoginCode" placeholder="貼上登入頁的一次性 code" autocomplete="off" spellcheck="false">
+        <button id="guideExchange">兌換登入</button>
+      </div>
     </div>
     <div class="row gap">
-      <button id="refreshBtn" class="primary">立即抓取</button>
-      <select id="scheduleMode" aria-label="抓取頻率">
+      <button id="refreshBtn" class="primary">立即更新</button>
+      <select id="scheduleMode" aria-label="更新頻率">
         <option value="15">每 15 分鐘</option>
         <option value="60">每 1 小時</option>
         <option value="120">每 2 小時</option>
@@ -36,16 +43,28 @@
       <span id="dailyRow" hidden><input id="dailyTime" type="time" value="08:00"></span>
       <button id="scheduleSave">儲存時間</button>
     </div>
-    <p class="muted small" id="fetchInfo">每 15 分鐘自動抓 HackMD 公開頁</p>
+    <p class="muted small" id="fetchInfo">連接雲端後自動同步用量</p>
     <p class="muted small" id="scheduleInfo"></p>
     <div id="errorBox" class="error-box" hidden>
-      <strong>⚠️ 抓取失敗，建議這樣處理：</strong>
+      <strong>⚠️ 更新失敗，建議這樣處理：</strong>
       <p id="errorAdvice"></p>
       <div class="row gap">
         <button id="repairBtn">複製修復提示詞給 AI</button>
         <button id="setupBtn2">開啟 muse.ai 幫我設定</button>
       </div>
     </div>
+    <details id="hackmdAdvanced">
+      <summary>進階／匯入：HackMD 額度頁（選用）</summary>
+      <p class="muted small">舊版使用者可從 HackMD 公開額度頁匯入用量。啟用時瀏覽器會要求 hackmd.io 存取授權；未啟用不會抓取。</p>
+      <label class="check"><input id="hackmdImportEnabled" type="checkbox"> 啟用 HackMD 匯入（未連接雲端時依排程抓取）</label>
+      <div class="row gap">
+        <input id="hackmdUrl" placeholder="https://hackmd.io/@你的帳號/額度頁">
+        <button id="urlSave">儲存</button>
+      </div>
+      <div class="row gap">
+        <button id="hackmdImportBtn">立即從 HackMD 匯入</button>
+      </div>
+    </details>
   </section>
 
   <section class="card hero">
@@ -73,7 +92,7 @@
 
   <section class="card">
     <h2>第一次使用？讓 AI 幫你設定 ✨</h2>
-    <p class="muted small">不用裝 HackMD CLI。點按鈕開啟 muse.ai，提示詞自動填好，送出後 agent 會幫你建立額度頁，你只要把網址貼回上面的連結欄。</p>
+    <p class="muted small">先在上方用 Google 登入連接雲端，再點按鈕開啟 muse.ai，提示詞自動填好；agent 會查詢你的用量並寫入 api.aipm.tw，Extension 就會自動顯示。</p>
     <div class="row gap">
       <button id="setupBtn" class="primary">開啟 muse.ai 幫我設定</button>
       <button id="setupCopyBtn">複製設定提示詞</button>
@@ -99,7 +118,7 @@
 
   <section class="card">
     <h2>筆記／提示詞</h2>
-    <p class="muted small">出現在 muse.ai 面板，agent 讀得到。佔位符：{used_percent}、{remaining_percent}、{reset_at}、{extra_tokens}、{strings}、{hackmd_url}、{today}</p>
+    <p class="muted small">出現在 muse.ai 面板，agent 讀得到。佔位符：{used_percent}、{remaining_percent}、{reset_at}、{extra_tokens}、{strings}、{today}（{hackmd_url} 保留相容舊範本）</p>
     <textarea id="promptTemplate" rows="9"></textarea>
     <label class="check"><input id="showPanel" type="checkbox" checked> 在 muse.ai 顯示面板</label>
     <div class="row gap">
@@ -109,7 +128,49 @@
   </section>
 
   <section class="card">
-    <h2>Read / Write Token</h2>
+    <h2>☁️ 雲端進階（api.aipm.tw）</h2>
+    <p class="muted small" id="cloudInfo">尚未連接，請在上方連接雲端。登入一次，用量與小本本會自動一起同步。</p>
+    <div class="row gap">
+      <button id="cloudSyncAll" class="primary" disabled>立即同步（用量＋小本本）</button>
+    </div>
+    <div class="row gap">
+      <button id="cloudExport" disabled>匯出備份</button>
+      <button id="cloudImport">匯入備份</button>
+      <input id="cloudImportFile" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p class="muted small">換 Chrome 或換電腦前先匯出備份，新裝置匯入即可接回同一個 aipm_id 並自動同步。備份含 token，請勿分享。</p>
+
+    <div class="public-page-section">
+      <h2>🌐 公開頁（muse.aipm.tw）</h2>
+      <p class="muted small" id="publicUsernameInfo">尚未讀取 username</p>
+      <div class="row gap">
+        <input id="publicUsernameInput" placeholder="username（3–30 字小寫英數、_、-）" autocomplete="off" spellcheck="false" maxlength="30">
+        <button id="publicUsernameSave" disabled>設定 username</button>
+      </div>
+      <div class="row gap" id="publicUsernameLinkRow" hidden>
+        <input id="publicUsernameLink" readonly>
+        <button id="publicUsernameCopy">複製</button>
+      </div>
+      <div class="row gap">
+        <button id="publicUsagePublish" class="primary" disabled>發布用量頁</button>
+      </div>
+      <p class="muted small" id="publicUsageResult"></p>
+      <label class="check"><input id="autoPublishUsage" type="checkbox"> 同步到新用量時自動發布用量頁</label>
+      <p class="muted small">自動發布只含用量區（不含自訂 HTML），每小時最多一次；手動「發布用量頁」會自動附上標題欄（若有填）與下方自訂 HTML（若有內容），且不受每小時節流限制。</p>
+      <label>頁面標題</label>
+      <input id="publicPageTitle" placeholder="公開頁標題（最多 120 字）" maxlength="120">
+      <label>HTML 內容（預設暫存 7 天）</label>
+      <textarea id="publicPageHtml" rows="6" placeholder="<h1>我的公開頁</h1>"></textarea>
+      <div class="row gap">
+        <button id="publicPagePublish" class="primary" disabled>發布到公開頁</button>
+      </div>
+      <p class="muted small" id="publicPageResult"></p>
+      <p class="muted small">公開連結會顯示在 https://muse.aipm.tw/{username}。內容以沙盒 iframe 隔離，任何人有連結都能看，到期自動下架。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>本機 Read / Write Token</h2>
     <label>Read token</label>
     <div class="row gap"><input id="readToken" readonly><button data-copy="readToken">複製</button></div>
     <label>Write token</label>
@@ -134,6 +195,8 @@
 
   <p id="toast" class="toast" hidden></p>
   <script src="prompt.js"></script>
+  <script src="cloud.js"></script>
+  <script src="usage-page.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

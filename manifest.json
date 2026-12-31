@@ -27,13 +27,13 @@
       "run_at": "document_idle"
     }
   ],
-  "description": "依設定時間抓 HackMD 公開額度頁，顯示 AI 用量與重置倒數，並在 muse.ai 放上可抓取的筆記／提示詞面板，讓 agent 讀得到。",
+  "description": "顯示 AI 用量與重置倒數，在 muse.ai 放上 agent 讀得到的小本本面板；連接 api.aipm.tw 後自動同步用量與小本本。",
   "host_permissions": [
-    "https://hackmd.io/*",
     "https://muse.ai/*",
     "https://claude.ai/*",
     "https://chatgpt.com/*",
-    "https://gemini.google.com/*"
+    "https://gemini.google.com/*",
+    "https://api.aipm.tw/*"
   ],
   "icons": {
     "128": "icons/icon128.png",
@@ -47,7 +47,8 @@
     "storage",
     "alarms"
   ],
-  "version": "0.3.9",
+  "version": "2026.12.31.1",
+  "version_name": "v20261231.1",
   "externally_connectable": {
     "matches": [
       "https://muse.ai/*",
@@ -64,5 +65,8 @@
         "https://claude.ai/*"
       ]
     }
+  ],
+  "optional_host_permissions": [
+    "https://hackmd.io/*"
   ]
 }
